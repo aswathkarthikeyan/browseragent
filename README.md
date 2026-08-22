@@ -118,7 +118,7 @@ without a display.
 ## Setup
 
 ```bash
-git clone <your-fork-url>
+git clone https://github.com/aswathkarthikeyan/browseragent.git
 cd browser-agent-app/backend
 
 python3 -m venv venv
