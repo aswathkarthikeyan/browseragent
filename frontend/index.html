@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browser Agent</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #262b36;
+    --text: #e6e9ef;
+    --muted: #8892a4;
+    --accent: #5b8cff;
+    --ok: #4ade80;
+    --err: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  p.sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  input[type=text], input[type=password], textarea, select {
+    width: 100%;
+    background: #0c0e12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  textarea { min-height: 80px; }
+  .row { display: flex; gap: 14px; }
+  .row > div { flex: 1; }
+  button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #log {
+    background: #0a0c0f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    height: 360px;
+    overflow-y: auto;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .status {
+    display: inline-block;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .status.running { background: #2a2f1e; color: #d4d94a; }
+  .status.done { background: #16301f; color: var(--ok); }
+  .status.error { background: #351a1a; color: var(--err); }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Browser Agent</h1>
+    <p class="sub">browser-use + Gemini — runs a real local browser, streams every step live.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label for="apiKey">Gemini API key</label>
+          <input type="password" id="apiKey" placeholder="AIza..." />
+          <div class="hint">Stored only in this browser's localStorage. Get a free key at aistudio.google.com.</div>
+        </div>
+        <div style="flex: 0 0 200px">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
+            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
+          </select>
+          <div class="hint">Free tier: ~15 requests/min on these models.</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px">
+        <label for="task">Task</label>
+        <textarea id="task" placeholder="e.g. Go to reddit.com, search for 'browser-use', and summarize the top post"></textarea>
+      </div>
+
+      <button id="runBtn">Run task</button>
+    </div>
+
+    <div class="panel">
+      <div id="statusBadge" class="status" style="display:none"></div>
+      <div id="log">Logs will appear here once you run a task.</div>
+    </div>
+
+    <div class="panel" id="questionPanel" style="display:none; border-color: var(--accent);">
+      <label style="color: var(--accent); font-size: 13px; margin-bottom: 8px;">🙋 The agent has a question:</label>
+      <div id="questionText" style="margin-bottom: 12px; font-size: 14px;"></div>
+      <div class="row">
+        <div><input type="text" id="answerInput" placeholder="Type your answer..." /></div>
+      </div>
+      <button id="answerBtn">Send answer</button>
+    </div>
+
+    <div class="panel" id="continuePanel" style="display:none; border-color: var(--ok);">
+      <label style="color: var(--ok); font-size: 13px; margin-bottom: 8px;">✅ Task finished — browser is still open. Continue from here?</label>
+      <div class="row">
+        <div><input type="text" id="continueInput" placeholder="e.g. Now scroll down and pay the bill" /></div>
+      </div>
+      <button id="continueBtn">Continue task</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

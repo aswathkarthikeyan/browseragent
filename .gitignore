@@ -1,0 +1,27 @@
+# Environments
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets — never commit your API key
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Playwright / browser-use runtime artifacts
+playwright-report/
+test-results/
+*.log
+browser_use_agent_data/
